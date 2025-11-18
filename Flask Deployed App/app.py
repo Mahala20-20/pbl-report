@@ -1,5 +1,6 @@
 import os
-from flask import Flask, redirect, render_template, request
+from flask import Flask, redirect, render_template, request, jsonify
+from werkzeug.utils import secure_filename
 from PIL import Image
 import torchvision.transforms.functional as TF
 import CNN
@@ -22,8 +23,12 @@ def prediction(image_path):
     input_data = input_data.view((-1, 3, 224, 224))
     output = model(input_data)
     output = output.detach().numpy()
+    # Apply softmax to get probabilities
+    exp_output = np.exp(output - np.max(output))
+    probabilities = exp_output / np.sum(exp_output)
     index = np.argmax(output)
-    return index
+    confidence = float(probabilities[0][index])
+    return index, confidence
 
 
 app = Flask(__name__)
@@ -44,24 +49,62 @@ def ai_engine_page():
 def mobile_device_detected_page():
     return render_template('mobile-device.html')
 
+@app.route('/api/predict', methods=['POST'])
+def api_predict():
+    """Async API endpoint for disease prediction"""
+    if 'image' not in request.files:
+        return jsonify({"error": "No image file provided"}), 400
+    
+    file = request.files['image']
+    if file.filename == '':
+        return jsonify({"error": "No file selected"}), 400
+    
+    # Secure filename handling
+    filename = secure_filename(file.filename)
+    file_path = os.path.join('static/uploads', filename)
+    file.save(file_path)
+    
+    try:
+        pred, confidence = prediction(file_path)
+        
+        response = {
+            "index": int(pred),
+            "confidence": float(confidence),
+            "disease_name": str(disease_info['disease_name'][pred]),
+            "description": str(disease_info['description'][pred]),
+            "possible_steps": str(disease_info['Possible Steps'][pred]),
+            "image_url": str(disease_info['image_url'][pred]),
+            "supplement": {
+                "name": str(supplement_info['supplement name'][pred]),
+                "image_url": str(supplement_info['supplement image'][pred]),
+                "buy_link": str(supplement_info['buy link'][pred])
+            }
+        }
+        
+        return jsonify(response)
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
 @app.route('/submit', methods=['GET', 'POST'])
 def submit():
+    """Legacy server-side form submission endpoint"""
     if request.method == 'POST':
         image = request.files['image']
-        filename = image.filename
+        filename = secure_filename(image.filename)
         file_path = os.path.join('static/uploads', filename)
         image.save(file_path)
         print(file_path)
-        pred = prediction(file_path)
+        pred, confidence = prediction(file_path)
         title = disease_info['disease_name'][pred]
-        description =disease_info['description'][pred]
+        description = disease_info['description'][pred]
         prevent = disease_info['Possible Steps'][pred]
         image_url = disease_info['image_url'][pred]
         supplement_name = supplement_info['supplement name'][pred]
         supplement_image_url = supplement_info['supplement image'][pred]
         supplement_buy_link = supplement_info['buy link'][pred]
-        return render_template('submit.html' , title = title , desc = description , prevent = prevent , 
-                               image_url = image_url , pred = pred ,sname = supplement_name , simage = supplement_image_url , buy_link = supplement_buy_link)
+        return render_template('submit.html', title=title, desc=description, prevent=prevent, 
+                               image_url=image_url, pred=pred, sname=supplement_name, 
+                               simage=supplement_image_url, buy_link=supplement_buy_link)
 
 @app.route('/market', methods=['GET', 'POST'])
 def market():

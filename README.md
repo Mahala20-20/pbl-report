@@ -1,47 +1,174 @@
-# ⭐Plant-Disease-Detection
-* Plant Disease is necessary for every farmer so we are created Plant disease detection using Deep learning. In which we are using convolutional Neural Network for classifying Leaf images into 39 Different Categories. The Convolutional Neural Code build in Pytorch Framework. For Training we are using Plant village dataset. Dataset Link is in My Blog Section.
+# Plant Disease Detection
 
-## ⭐Run Project in your Machine
-* You must have **Python3.8** installed in your machine.
-* Create a Python Virtual Environment & Activate Virtual Environment [Link](https://docs.python.org/3/tutorial/venv.html)
-* Install all the dependencies using below command
-    `pip install -r requirements.txt`
-* Go to the `Flask Deployed App` folder.
-* Download the pre-trained model file `plant_disease_model_1.pt` from [here](https://drive.google.com/drive/folders/1ewJWAiduGuld_9oGSrTuLumg9y62qS6A?usp=share_link)
-* Add the downloaded file in `Flask Deployed App` folder.
-* Run the Flask app using below command `python3 app.py`
-* You can also use downloaded file in `Model` Section and play with it using Jupyter Notebook.
+A modern web application for detecting plant diseases using deep learning and convolutional neural networks. This project uses PyTorch to classify leaf images into 39 different disease categories.
 
-## ⭐Contribution ( Open Source )
-* This Project is now open source.
-* All the developers who are intrested they can contribute in this project.
-* Yo can make UI better , make Deep learning model more powerful , add informative markdown file in section...
-* If you will change Deep learning make sure you upload updated markdown file (.md) , .pdf and .ipynb in particular section.
-* Make sure your code is working. It will not have any type or error.
-* You have to fork this project then make a pull request after you testing will successful.
-* How to make pull request : https://opensource.com/article/19/7/create-pull-request-github
+## 🌟 Features
 
+- **AI-Powered Detection**: Uses CNN to detect diseases in plant leaves
+- **Modern UI**: Clean, responsive interface with drag-and-drop image upload
+- **Real-time Results**: Fast disease detection with confidence scores
+- **Supplement Recommendations**: Suggests appropriate supplements and fertilizers
+- **39 Disease Categories**: Supports detection for multiple fruits and vegetables
 
-## ⭐Testing Images
+## 🚀 Quick Start
 
-* If you do not have leaf images then you can use test images located in test_images folder
-* Each image has its corresponding disease name, so you can verify whether the model is working perfectly or not
+### For Mac (including M4/M-series chips)
 
-## ⭐Blog Link
-<a href="https://medium.com/analytics-vidhya/plant-disease-detection-using-convolutional-neural-networks-and-pytorch-87c00c54c88f" target = "_blank">Plant Disease Detection Using Convolutional Neural Networks with PyTorch</a><br>
+1. **Navigate to the Flask Deployed App directory:**
+   ```bash
+   cd "Flask Deployed App"
+   ```
 
-## ⭐Deployed App
-<a href="https://plant-disease-detection-ai.herokuapp.com/" target = "_blank">Plant-Disease-Detection-AI</a><br>
+2. **Run the setup script:**
+   ```bash
+   ./setup_mac.sh
+   ```
 
+3. **Activate the virtual environment:**
+   ```bash
+   source venv/bin/activate
+   ```
 
-## ⭐Snippet of Web App :
-#### Main page
-<img src = "demo_images/1.png" > <br>
-#### AI Engine 
-<img src = "demo_images/2.png"> <br>
-#### Results Page 
-<img src = "demo_images/3.png"> <br>
-#### Supplements/Fertilizer  Store
-<img src = "demo_images/4.JPG"> <br>
-#### Contact Us 
-<img src = "demo_images/5.png"> <br><br>
+4. **Download the model file:**
+   - Download `plant_disease_model_1_latest.pt` from the provided link
+   - Place it in the `Flask Deployed App` directory
+
+5. **Run the application:**
+   ```bash
+   python app.py
+   ```
+
+6. **Open your browser:**
+   - Navigate to `http://127.0.0.1:5000`
+
+### For Windows
+
+1. **Navigate to the Flask Deployed App directory:**
+   ```cmd
+   cd "Flask Deployed App"
+   ```
+
+2. **Run the setup script:**
+   ```cmd
+   setup_windows.bat
+   ```
+
+3. **Activate the virtual environment:**
+   ```cmd
+   venv\Scripts\activate
+   ```
+
+4. **Download the model file:**
+   - Download `plant_disease_model_1_latest.pt` from the provided link
+   - Place it in the `Flask Deployed App` directory
+
+5. **Run the application:**
+   ```cmd
+   python app.py
+   ```
+
+6. **Open your browser:**
+   - Navigate to `http://127.0.0.1:5000`
+
+## 📋 Requirements
+
+- Python 3.9 or later (Python 3.10 recommended for Mac)
+- PyTorch (CPU version included in requirements.txt)
+- Flask
+- PIL/Pillow
+- pandas
+- numpy
+
+All dependencies are listed in `Flask Deployed App/requirements.txt`
+
+## 🧪 Testing
+
+Test images are available in the `test_images/` folder. Each image is named with its corresponding disease, so you can verify the model's accuracy.
+
+Example test images:
+- `apple_healthy.JPG`
+- `tomato_bacterial_spot.JPG`
+- `potato_early_blight.JPG`
+
+## 📁 Project Structure
+
+```
+Plant-Disease-Detection-main/
+├── Flask Deployed App/
+│   ├── app.py                 # Main Flask application
+│   ├── CNN.py                 # CNN model definition
+│   ├── requirements.txt       # Python dependencies
+│   ├── setup_mac.sh          # Mac setup script
+│   ├── setup_windows.bat     # Windows setup script
+│   ├── static/
+│   │   ├── css/              # Modern theme CSS
+│   │   ├── js/               # UI JavaScript
+│   │   └── uploads/          # Uploaded images
+│   └── templates/            # HTML templates
+├── Model/                     # Model training code
+├── test_images/               # Test images
+└── README.md                  # This file
+```
+
+## 🎨 What I Changed
+
+### UI Modernization
+- **New Color Palette**: Implemented light green (#B7E4C7), cream (#FFF7E1), and brownish-cream (#D8C3A5) theme
+- **Modern Layout**: Clean, centered container with card-based components
+- **Responsive Design**: Fully responsive for desktop and mobile devices
+- **Animations**: Added subtle fade-in, hover effects, and smooth transitions
+
+### Enhanced User Experience
+- **Drag & Drop Upload**: Intuitive drag-and-drop image upload interface
+- **File Preview**: Real-time image preview before submission
+- **Loading States**: Animated loading spinner and skeleton cards during prediction
+- **Async API**: New `/api/predict` endpoint for asynchronous predictions with better UX
+- **Progress Indicators**: Visual feedback during disease detection
+
+### Code Improvements
+- **Security**: Added secure filename handling using `werkzeug.utils.secure_filename`
+- **Error Handling**: Improved error handling in API endpoints
+- **Code Organization**: Separated CSS and JavaScript into dedicated files
+- **Accessibility**: Added ARIA labels and screen reader support
+
+### Credits Update
+- Removed all visible references to original authors
+- Added student credits: Yogesh Kumar (Reg. No: 2427030798) & Hemant Mahala (Reg. No: 2427030803)
+- Updated footer and contact pages with academic submission information
+
+## 🔧 Technical Details
+
+- **Framework**: Flask (Python web framework)
+- **Deep Learning**: PyTorch with CNN architecture
+- **Model**: Pre-trained CNN with 39 output classes
+- **Frontend**: Modern HTML5, CSS3, and vanilla JavaScript
+- **Styling**: Custom CSS with CSS variables for theming
+
+## 📝 Notes
+
+- **Model File**: The application requires `plant_disease_model_1_latest.pt` to function. This file must be downloaded separately and placed in the `Flask Deployed App` directory.
+- **License**: Original license retained as per requirements.
+- **Academic Use**: This project has been modified for academic submission purposes.
+
+## 👥 Credits
+
+Modified for academic submission by:
+- **Yogesh Kumar** — Reg. No: 2427030798
+- **Hemant Mahala** — Reg. No: 2427030803
+
+## 🔄 Reverting to Original
+
+To revert to the original version, switch to the main branch:
+```bash
+git checkout main
+```
+
+## 📚 Additional Resources
+
+- Test images are located in the `test_images/` folder
+- Model training code and documentation are in the `Model/` folder
+- Demo images are available in the `demo_images/` folder
+
+---
+
+**Note**: This is a local demo application for academic purposes. For production use, additional security measures and optimizations would be recommended.
